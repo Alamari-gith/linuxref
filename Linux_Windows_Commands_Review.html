@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المراجعة الشاملة لأوامر Windows وLinux</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#647089;--accent:#3156a6;--accent2:#e8efff;--line:#dce3ef;--good:#137547;--bad:#b42318;--code:#111827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+header{background:linear-gradient(125deg,#14213d,#244d87);color:#fff;padding:30px 18px}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#e2eaff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px;display:flex;gap:8px;overflow:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--accent);background:var(--accent2);padding:7px 12px;border-radius:20px;font-size:14px}
+main{padding:22px 0 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 18px;box-shadow:0 4px 14px #17203308}
+h2{font-size:24px;margin:0 0 12px;color:#203d76}h3{font-size:19px;margin:20px 0 8px;color:#244d87}h4{margin:10px 0 4px}
+.note{background:#fff7df;border-right:4px solid #d99b18;padding:10px 13px;border-radius:8px;margin:12px 0}
+.tip{background:#edf8f1;border-right:4px solid #238454;padding:10px 13px;border-radius:8px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.cmd{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+pre,code{direction:ltr;text-align:left;font-family:Consolas,monospace}
+pre{background:var(--code);color:#f8fafc;padding:12px;border-radius:9px;overflow:auto;margin:8px 0}
+.cmdline{display:inline-block;direction:ltr;background:var(--code);color:#fff;padding:3px 9px;border-radius:6px;font: bold 14px Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{background:#eaf0fc}
+.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:#edf1f8;color:#34415a;border-radius:5px;padding:1px 7px;font-size:12px}
+button{border:0;border-radius:9px;padding:9px 14px;background:var(--accent);color:white;cursor:pointer;font:inherit}button.secondary{background:#e8edf6;color:#263754}
+input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:8px 0}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.options label{display:block;padding:5px 8px;border-radius:7px;cursor:pointer}.options label:hover{background:#f1f5fc}
+.feedback{margin-top:8px;font-weight:bold}.correct{color:var(--good)}.wrong{color:var(--bad)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:9px 0;background:#fff}summary{cursor:pointer;font-weight:bold;color:#244d87}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media print{nav,button{display:none}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>المراجعة الشاملة لأوامر Windows وLinux</h1>
+<p>مرجع تثبيت وفهم وربط — شرح عربي، والأوامر والمصطلحات التقنية كما وردت في الشيتات</p>
+</div></header>
+<nav>
+<a href="#map">خريطة المادة</a><a href="#cmd">Windows CMD</a><a href="#network">شبكات Windows</a><a href="#linux1">Linux الجزء الأول</a><a href="#linux2">Linux الجزء الثاني</a><a href="#compare">المقارنات</a><a href="#essay">المقالي</a><a href="#quiz">الكويز</a>
+</nav>
+<main class="wrap">
+<section class="card" id="map">
+<h2>كيف تربطي الأوامر ببعضها؟</h2>
+<p>الفكرة الأساسية: لا تحفظي اسم الأمر وحده؛ حددي أولًا <b>المشكلة أو المطلوب</b>، ثم اختاري عائلة الأوامر المناسبة.</p>
+<div class="grid">
+<div class="cmd"><b>إدارة الملفات والمجلدات</b><p>تنقّل، عرض، إنشاء، نسخ، نقل، حذف، إعادة تسمية.</p><span class="tag">cd / dir / mkdir / cp / mv / rm</span></div>
+<div class="cmd"><b>معلومات النظام والمستخدم</b><p>معرفة المستخدم، اسم الجهاز، الوقت، المعمارية، مدة التشغيل.</p><span class="tag">whoami / hostname / date / arch / uptime</span></div>
+<div class="cmd"><b>الشبكات والاتصال</b><p>فحص الاتصال، معرفة الإعدادات، تتبع المسار، تحليل DNS وMAC.</p><span class="tag">ping / ipconfig / nslookup / arp</span></div>
+<div class="cmd"><b>الصلاحيات والأمان</b><p>إدارة الوصول، المستخدمين، الصلاحيات، التشفير.</p><span class="tag">icacls / takeown / sudo / su</span></div>
+<div class="cmd"><b>العمليات والخدمات</b><p>عرض العمليات، إنهاء عملية، إدارة الخدمات أو إيقاف التشغيل.</p><span class="tag">tasklist / taskkill / sc / shutdown</span></div>
+<div class="cmd"><b>البحث والمساعدة</b><p>قراءة دليل الأمر، البحث عن ملف أو معرفة موقع البرنامج.</p><span class="tag">help / man / whereis / which</span></div>
+</div>
+<div class="note"><b>قاعدة حل السؤال العملي:</b> استخرجي الفعل من نص السؤال: «اعرض»؟ «اختبر»؟ «تتبّع»؟ «اعرف عنوان IP»؟ «أنشئ»؟ «احذف»؟ ثم اختاري الأمر الذي يؤدي هذه الوظيفة.</div>
+</section>
+
+<section class="card" id="cmd">
+<h2>1) أوامر Windows CMD</h2>
+<p>الشيت يقسم أوامر CMD إلى مجالات وظيفية. فيما يلي الأوامر المذكورة فيه ومعنى كل منها.</p>
+<h3>أ. التشريح البرمجي للأمر (Syntax Anatomy)</h3>
+<p>يتكون الأمر عادة من: <b>اسم الأمر</b> + <b>المعامل أو الهدف (Parameter/Target)</b> + <b>المفتاح أو الخيار (Switch/Option)</b>.</p>
+<pre>ping 192.168.1.1 -t</pre>
+<ul><li><b>ping:</b> اسم الأمر.</li><li><b>192.168.1.1:</b> الهدف أو العنوان الذي نختبره.</li><li><b>-t:</b> خيار يغيّر طريقة تنفيذ الأمر ويجعل الاختبار مستمرًا حتى إيقافه.</li></ul>
+
+<h3>ب. إدارة الملفات والمجلدات</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">cd</span> / <span class="cmdline">chdir</span><p>تغيير المجلد الحالي أو الانتقال إلى مجلد محدد.</p><pre>cd C:\Windows</pre></div>
+<div class="cmd"><span class="cmdline">md</span> / <span class="cmdline">mkdir</span><p>إنشاء مجلد جديد.</p><pre>md NewFolder</pre></div>
+<div class="cmd"><span class="cmdline">dir</span><p>عرض قائمة الملفات والمجلدات.</p></div>
+<div class="cmd"><span class="cmdline">tree</span><p>عرض هيكل المجلدات على شكل شجرة رسومية نصية.</p></div>
+<div class="cmd"><span class="cmdline">copy</span><p>نسخ ملف أو أكثر إلى موقع آخر.</p></div>
+<div class="cmd"><span class="cmdline">xcopy</span><p>نسخ الملفات والمجلدات إلى مجلد آخر.</p></div>
+<div class="cmd"><span class="cmdline">robocopy</span><p>نسخ الملفات أو المجلدات إلى مجلد آخر، ويُستخدم لعمليات نسخ أكثر تقدمًا.</p></div>
+<div class="cmd"><span class="cmdline">del</span> / <span class="cmdline">erase</span><p>حذف ملف أو ملفات.</p></div>
+<div class="cmd"><span class="cmdline">rd</span> / <span class="cmdline">rmdir</span><p>حذف مجلد فارغ.</p></div>
+<div class="cmd"><span class="cmdline">deltree</span><p>حذف شجرة مجلدات بما فيها محتوياتها، كما ورد في الشيت.</p></div>
+<div class="cmd"><span class="cmdline">ren</span><p>إعادة تسمية ملف أو مجلد.</p></div>
+<div class="cmd"><span class="cmdline">attrib</span><p>تغيير سمات الملف، مثل سمة القراءة فقط.</p></div>
+</div>
+<div class="note">فرّقي بين <b>copy</b> لنسخ الملفات، و<b>del</b> لحذف الملفات، و<b>rd/rmdir</b> لحذف مجلد فارغ، و<b>ren</b> لإعادة التسمية.</div>
+
+<h3>ج. معلومات النظام وفحصه</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">systeminfo</span><p>عرض معلومات تفصيلية عن الكمبيوتر والنظام.</p></div>
+<div class="cmd"><span class="cmdline">ver</span><p>إظهار رقم إصدار نظام التشغيل المثبت.</p></div>
+<div class="cmd"><span class="cmdline">tasklist</span><p>عرض قائمة التطبيقات والعمليات قيد التشغيل.</p></div>
+<div class="cmd"><span class="cmdline">taskkill</span><p>إنهاء عملية جارية أو أكثر عبر اسمها أو معرّفها (PID).</p><pre>taskkill /IM notepad.exe</pre></div>
+<div class="cmd"><span class="cmdline">mem</span><p>إظهار معلومات استخدام الذاكرة.</p></div>
+</div>
+
+<h3>د. إدارة الأقراص والتخزين</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">chkdsk</span><p>فحص القرص واكتشاف المشكلات وإصلاحها.</p><pre>chkdsk C: /f /r</pre></div>
+<div class="cmd"><span class="cmdline">defrag</span><p>إلغاء تجزئة القرص الصلب لتحسين الأداء.</p></div>
+<div class="cmd"><span class="cmdline">diskuse</span><p>عرض المساحة المستخدمة في المجلدات، وفق تسمية الشيت.</p></div>
+<div class="cmd"><span class="cmdline">diskpart</span><p>إجراء تغييرات على أقسام التخزين الداخلية والمتصلة؛ أداة متقدمة.</p></div>
+<div class="cmd"><span class="cmdline">format</span><p>تهيئة القرص، وقد تؤدي إلى مسح البيانات.</p></div>
+</div>
+<div class="note"><b>تنبيه:</b> أوامر مثل <span class="cmdline">diskpart</span> و<span class="cmdline">format</span> قد تغيّر الأقراص أو تمسح البيانات. المطلوب دراسيًا معرفة الوظيفة، لا تجربتها على جهازك.</div>
+
+<h3>هـ. إعدادات الشبكات المحلية</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">ipconfig</span><p>عرض إعدادات محول الشبكة مثل عنوان IP وSubnet Mask وDefault Gateway.</p></div>
+<div class="cmd"><span class="cmdline">getmac</span><p>عرض عنوان MAC الخاص بمحول الشبكة.</p></div>
+<div class="cmd"><span class="cmdline">netstat</span><p>عرض اتصالات TCP/IP النشطة ومراقبة المنافذ المفتوحة.</p></div>
+<div class="cmd"><span class="cmdline">arp</span><p>عرض أو التعامل مع جدول ARP الذي يربط عناوين IP بعناوين MAC.</p></div>
+</div>
+
+<h3>و. تتبّع وإصلاح الشبكة</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">ping</span><p>اختبار الاتصال بعنوان IP أو اسم نطاق وقياس زمن الاستجابة وفقدان الحزم.</p><pre>ping 8.8.8.8</pre></div>
+<div class="cmd"><span class="cmdline">tracert</span><p>تتبّع مسار الحزم عبر الأجهزة الوسيطة (Hop) إلى الوجهة.</p><pre>tracert google.com</pre></div>
+<div class="cmd"><span class="cmdline">pathping</span><p>يجمع بين تتبع المسار وتحليل فقدان الحزم عند كل مرحلة.</p><pre>pathping google.com</pre></div>
+</div>
+
+<h3>ز. الأمن والصلاحيات (ACL)</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">icacls</span> / <span class="cmdline">cacls</span> / <span class="cmdline">xcacls</span><p>عرض أو تعديل أذونات الوصول للملفات والمجلدات وقوائم التحكم بالوصول (ACL).</p></div>
+<div class="cmd"><span class="cmdline">takeown</span><p>تغيير مالك ملف أو مجلد.</p></div>
+<div class="cmd"><span class="cmdline">cipher</span><p>تشفير أو فك تشفير الملفات والمجلدات.</p></div>
+<div class="cmd"><span class="cmdline">secedit</span><p>تكوين أمان النظام ومقارنة السياسة الأمنية.</p></div>
+</div>
+
+<h3>ح. الدليل النشط (Active Directory)</h3>
+<p>تُستخدم هذه الأدوات لإدارة كائنات الدليل النشط مثل المستخدمين والأجهزة والمجموعات.</p>
+<div class="grid">
+<div class="cmd"><span class="cmdline">dsadd</span><p>إضافة كائنات مثل المستخدمين أو الأجهزة إلى الدليل النشط.</p></div>
+<div class="cmd"><span class="cmdline">dsget</span><p>عرض خصائص الكائنات في الدليل النشط.</p></div>
+<div class="cmd"><span class="cmdline">dsquery</span><p>البحث عن كائنات في الدليل النشط.</p></div>
+<div class="cmd"><span class="cmdline">dsmod</span><p>تعديل كائنات الدليل النشط.</p></div>
+<div class="cmd"><span class="cmdline">dsrm</span><p>إزالة كائنات من الدليل النشط.</p></div>
+<div class="cmd"><span class="cmdline">netdom</span><p>إدارة مجال الشبكة (Domain)، مثل ربط الكمبيوتر بالمجال.</p></div>
+</div>
+
+<h3>ط. التحكم عن بُعد وإدارة الخدمات</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">psexec</span><p>تشغيل عملية CMD أو أمر على كمبيوتر آخر.</p></div>
+<div class="cmd"><span class="cmdline">mstsc</span><p>إنشاء اتصال سطح مكتب بعيد (Remote Desktop).</p></div>
+<div class="cmd"><span class="cmdline">sc</span><p>إدارة خدمات Windows.</p></div>
+<div class="cmd"><span class="cmdline">shutdown</span><p>إيقاف تشغيل الكمبيوتر، ويمكن استخدامه عن بُعد.</p></div>
+<div class="cmd"><span class="cmdline">psshutdown</span><p>إيقاف أو إعادة تشغيل أو تسجيل الخروج أو قفل جهاز محلي أو بعيد.</p></div>
+</div>
+
+<h3>ي. الأتمتة والبرمجة النصية (Batch Scripting)</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">echo</span><p>طباعة نص أو عرض رسالة على الشاشة.</p></div>
+<div class="cmd"><span class="cmdline">if</span><p>تنفيذ أوامر بناءً على شرط.</p></div>
+<div class="cmd"><span class="cmdline">goto</span><p>نقل تنفيذ البرنامج إلى تسمية محددة.</p></div>
+<div class="cmd"><span class="cmdline">call</span><p>استدعاء برنامج نصي آخر.</p></div>
+<div class="cmd"><span class="cmdline">schtasks</span><p>إنشاء أو إدارة جدول المهام للتشغيل في وقت محدد تلقائيًا.</p></div>
+</div>
+
+<h3>ك. أوامر الواجهة السريعة</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">help</span><p>عرض قائمة بالأوامر ومعلومات المساعدة.</p></div>
+<div class="cmd"><span class="cmdline">cls</span><p>مسح شاشة CMD.</p></div>
+<div class="cmd"><span class="cmdline">color</span><p>تغيير لون خلفية ونص نافذة CMD.</p></div>
+<div class="cmd"><span class="cmdline">title</span><p>تغيير عنوان نافذة CMD.</p></div>
+<div class="cmd"><span class="cmdline">prompt</span><p>تغيير شكل موجه الأوامر.</p></div>
+<div class="cmd"><span class="cmdline">date</span><p>عرض التاريخ أو تغييره.</p></div>
+<div class="cmd"><span class="cmdline">time</span><p>عرض الوقت أو تغييره.</p></div>
+<div class="cmd"><span class="cmdline">exit</span><p>إنهاء سطر الأوامر.</p></div>
+<div class="cmd"><span class="cmdline">pause</span><p>إيقاف تنفيذ ملف دفعي مؤقتًا وانتظار إدخال المستخدم.</p></div>
+<div class="cmd"><span class="cmdline">rem</span><p>إضافة تعليق داخل ملف دفعي.</p></div>
+</div>
+</section>
+
+<section class="card" id="network">
+<h2>2) أوامر شبكات Windows</h2>
+<h3>أ. فحص الاتصال الأساسي — PING</h3>
+<p>يتحقق من إمكانية الوصول إلى عنوان IP أو اسم نطاق، ويعرض زمن الاستجابة وفقدان الحزم. الشيت يذكر أن الإعداد الافتراضي يرسل 4 حزم.</p>
+<pre>ping google.com
+ping www.google.com -n 10
+ping www.google.com -w 6000</pre>
+<ul><li><span class="cmdline">-n 10</span>: تحديد عدد الحزم إلى 10.</li><li><span class="cmdline">-w 6000</span>: تحديد مهلة الانتظار بالمللي ثانية.</li></ul>
+
+<h3>ب. تتبع مسار البيانات — TRACERT</h3>
+<pre>tracert google.com</pre>
+<p>يعرض المراحل أو الأجهزة الوسيطة (Hop) التي تمر بها الحزم نحو الوجهة، مع زمن الاستجابة لكل مرحلة. مفيد لتحديد موضع محتمل لمشكلة الاتصال.</p>
+
+<h3>ج. التحليل العميق للمسار — PATHPING</h3>
+<pre>pathping google.com</pre>
+<p>يجمع بين تتبع المسار وتحليل نسبة فقدان الحزم (Packet Loss) عند كل قفزة. يستغرق وقتًا أطول، والشيت يذكر مدة تحليل تقارب 25 ثانية.</p>
+
+<h3>د. الهوية المحلية للشبكة — IPCONFIG</h3>
+<pre>ipconfig
+ipconfig /flushdns</pre>
+<p>يعرض تفاصيل محول الشبكة، ومن أهمها IPv4 Address وSubnet Mask وDefault Gateway. الخيار <span class="cmdline">/flushdns</span> يفرّغ ذاكرة DNS المؤقتة (DNS Cache).</p>
+
+<h3>هـ. البصمة الرقمية للأجهزة — GETMAC</h3>
+<pre>getmac</pre>
+<p>يعرض عنوان MAC لكل محول شبكة، مثل Wi‑Fi أو Ethernet. عنوان MAC يعرّف واجهة الشبكة على مستوى الربط، بينما IP عنوان منطقي يمكن أن يتغير.</p>
+
+<h3>و. مترجم أسماء النطاقات — NSLOOKUP</h3>
+<pre>nslookup google.com
+nslookup google.com 8.8.8.8</pre>
+<p>يستعلم من DNS لمعرفة عنوان IP المرتبط باسم نطاق. في المثال الثاني نحدد خادم DNS المستخدم للاستعلام، وهو هنا 8.8.8.8. قد يرجع النطاق أكثر من عنوان IP.</p>
+
+<h3>ز. إحصاءات الشبكة والاتصالات النشطة — NETSTAT</h3>
+<pre>netstat</pre>
+<p>يعرض الاتصالات النشطة ومعلومات المنافذ. وجود اتصال نشط لا يعني بالضرورة وجود نقل بيانات مستمر؛ قد يكون المنفذ في حالة انتظار أو اتصال مفتوح.</p>
+
+<h3>ح. غلاف الشبكة المتقدم — NETSH</h3>
+<pre>netsh wlan show drivers</pre>
+<p>أداة متقدمة لعرض وتهيئة إعدادات الشبكة. تتكون صيغة المثال من <span class="cmdline">netsh</span> ثم <span class="cmdline">wlan</span> ثم <span class="cmdline">show drivers</span> لعرض معلومات تعريفات الشبكة اللاسلكية.</p>
+
+<h3>اختيار الأمر حسب المشكلة</h3>
+<table><tr><th>الموقف</th><th>الأمر الأنسب</th><th>السبب</th></tr>
+<tr><td>لا يوجد اتصال أو تريد اختبار الوصول</td><td><span class="cmdline">ping</span></td><td>فحص الاتصال والاستجابة</td></tr>
+<tr><td>موقع محدد بطيء أو المسار فيه مشكلة</td><td><span class="cmdline">tracert</span></td><td>معرفة القفزات وزمنها</td></tr>
+<tr><td>تريد تحليل فقدان الحزم عبر المسار</td><td><span class="cmdline">pathping</span></td><td>تحليل Packet Loss عند القفزات</td></tr>
+<tr><td>تريد معرفة IP وGateway للجهاز</td><td><span class="cmdline">ipconfig</span></td><td>عرض إعدادات المحول</td></tr>
+<tr><td>تريد تفريغ DNS Cache</td><td><span class="cmdline">ipconfig /flushdns</span></td><td>مسح الذاكرة المؤقتة لأسماء النطاقات</td></tr>
+<tr><td>تريد معرفة MAC Address</td><td><span class="cmdline">getmac</span></td><td>عرض عناوين محولات الشبكة</td></tr>
+<tr><td>تريد معرفة IP المرتبط باسم نطاق</td><td><span class="cmdline">nslookup</span></td><td>استعلام DNS</td></tr>
+<tr><td>تريد عرض الاتصالات والمنافذ</td><td><span class="cmdline">netstat</span></td><td>إحصاءات الاتصالات</td></tr>
+</table>
+<div class="note"><b>سؤال الأجهزة القريبة:</b> في سياق الشيت، <span class="cmdline">arp</span> يعرض جدول ربط عناوين IP بعناوين MAC، ويمكن استخدام <span class="cmdline">arp -a</span> في Windows. هذا يعرض الأجهزة المعروفة في الجدول، ولا يضمن اكتشاف كل جهاز موجود بالشبكة.</div>
+</section>
+
+<section class="card" id="linux1">
+<h2>3) أوامر Linux الأساسية — الجزء الأول</h2>
+<h3>أ. بنية أوامر Linux ومجالاتها</h3>
+<p>الشيت يجمع الأوامر في أربع مجموعات: معلومات المستخدم، إدارة وبنية الملفات، الشبكات والاتصال، والتحكم بالطرفية.</p>
+<h3>ب. الهوية والمستخدم والموقع الحالي</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">pwd</span><p>يعرض المسار المطلق للدليل الحالي (مكانك الحالي داخل نظام الملفات).</p><pre>pwd</pre></div>
+<div class="cmd"><span class="cmdline">who</span><p>يعرض المستخدمين والجلسات النشطة حاليًا.</p></div>
+<div class="cmd"><span class="cmdline">whoami</span><p>يعرض اسم المستخدم الحالي الفعّال.</p></div>
+<div class="cmd"><span class="cmdline">hostname</span><p>يعرض اسم الجهاز أو الخادم على الشبكة المحلية.</p></div>
+<div class="cmd"><span class="cmdline">hostname -I</span><p>يعرض عناوين IP المرتبطة بواجهات الجهاز، كما في مثال الشيت.</p></div>
+</div>
+<h3>ج. عائلة أوامر عرض الملفات — LS</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">ls</span><p>عرض محتويات الدليل.</p></div>
+<div class="cmd"><span class="cmdline">ls --help</span><p>عرض دليل المساعدة والخيارات المتاحة للأمر.</p></div>
+<div class="cmd"><span class="cmdline">ls -a</span><p>إظهار جميع الملفات، بما فيها الملفات المخفية التي تبدأ بنقطة.</p></div>
+<div class="cmd"><span class="cmdline">ls -l</span><p>عرض تفصيلي يشمل الصلاحيات والمالك والحجم والتاريخ.</p></div>
+<div class="cmd"><span class="cmdline">ls -la</span><p>دمج العرض التفصيلي مع إظهار الملفات المخفية.</p></div>
+</div>
+<p>في نمط الصلاحيات مثل <span class="cmdline">drwxr-xr-x</span>: الحرف الأول يوضح نوع العنصر (مثل d لمجلد)، ثم مجموعات الصلاحيات للمالك والمجموعة والآخرين، وتشمل القراءة والكتابة والتنفيذ.</p>
+
+<h3>د. واجهات الشبكة</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">ifconfig</span><p>أداة تقليدية لإدارة وعرض إعدادات واجهات الشبكة.</p></div>
+<div class="cmd"><span class="cmdline">ip add</span><p>عرض واجهات الشبكة وعناوينها باستخدام الأداة الحديثة.</p></div>
+</div>
+<h3>هـ. فحص الاتصال وتتبع المسار</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">ping IP</span><p>استخدام حزم ICMP لقياس زمن الاستجابة والتحقق من إمكانية الوصول إلى الهدف.</p></div>
+<div class="cmd"><span class="cmdline">traceroute IP</span><p>رسم المسار الذي تسلكه الحزم عبر الشبكة لتحديد نقاط المرور أو الانقطاع.</p></div>
+</div>
+<h3>و. جدول مطابقة العناوين — ARP</h3>
+<p>بروتوكول ARP يربط عناوين الشبكة المنطقية (IP) بالعناوين الفيزيائية (MAC) ضمن الشبكة المحلية.</p>
+<div class="grid">
+<div class="cmd"><span class="cmdline">arp -a</span><p>عرض جدول ARP بالتنسيق التقليدي.</p></div>
+<div class="cmd"><span class="cmdline">arp -e</span><p>عرض الجدول بتنسيق قياسي سهل القراءة.</p></div>
+<div class="cmd"><span class="cmdline">arp -v -a</span> / <span class="cmdline">arp -v -e</span><p>إضافة تفاصيل ومعلومات إحصائية، وفق أمثلة الشيت.</p></div>
+</div>
+<h3>ز. التحكم بالطرفية</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">clear</span><p>مسح شاشة الطرفية.</p></div>
+<div class="cmd"><span class="cmdline">history</span><p>عرض سجل الأوامر السابقة.</p></div>
+<div class="cmd"><span class="cmdline">Ctrl+C</span><p>إيقاف الأمر الجاري في الطرفية.</p></div>
+<div class="cmd"><span class="cmdline">Ctrl++</span><p>تكبير الخط أو عرض الطرفية حسب توضيح الشيت.</p></div>
+</div>
+</section>
+
+<section class="card" id="linux2">
+<h2>4) أوامر Linux الأساسية — الجزء الثاني</h2>
+<h3>أ. التنقل وإدارة المجلدات</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">cd</span><p>تغيير المسار والتنقل بين المجلدات. أمثلة: <span class="cmdline">cd /</span> إلى الجذر، <span class="cmdline">cd ..</span> إلى المجلد الأب، و<span class="cmdline">cd ~</span> إلى مجلد المستخدم.</p></div>
+<div class="cmd"><span class="cmdline">mkdir</span><p>إنشاء مجلد جديد.</p><pre>mkdir new_folder</pre></div>
+<div class="cmd"><span class="cmdline">pwd</span><p>طباعة مسار العمل الحالي.</p></div>
+</div>
+<h3>ب. معالجة الملفات وإنشاؤها</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">touch</span><p>إنشاء ملف فارغ أو تحديث الطابع الزمني للملف.</p><pre>touch file.txt</pre></div>
+<div class="cmd"><span class="cmdline">cp</span><p>استنساخ أو نسخ الملفات من مسار إلى آخر.</p><pre>cp source.txt dest.txt</pre></div>
+<div class="cmd"><span class="cmdline">cp -r</span><p>نسخ مجلد كامل بمحتوياته بشكل متكرر.</p><pre>cp -r dir1 dir2</pre></div>
+<div class="cmd"><span class="cmdline">mv</span><p>نقل الملفات أو تغيير أسمائها دون ترك نسخة أصلية في الموقع السابق.</p><pre>mv old.txt new.txt</pre></div>
+</div>
+<h3>ج. الحذف ومستويات الخطورة</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">rm</span><p>إزالة ملفات محددة.</p><pre>rm file.txt</pre><span class="tag">أقل خطورة نسبيًا</span></div>
+<div class="cmd"><span class="cmdline">rm -r</span><p>حذف المجلدات ومحتوياتها بشكل متكرر.</p><pre>rm -r my_folder</pre><span class="tag">تحذير</span></div>
+<div class="cmd"><span class="cmdline">rm -rf</span><p>حذف إجباري ومتكرر؛ قد يزيل ملفات ومجلدات دون طلب تأكيد.</p><pre>rm -rf /unwanted_dir</pre><span class="tag">خطر مرتفع</span></div>
+</div>
+<div class="note"><b>تحذير مهم:</b> لا تجربي <span class="cmdline">rm -rf</span> على جهازك لمجرد التدريب. افهمي وظيفته نظريًا، وتأكدي دائمًا من المسار قبل أي حذف.</div>
+
+<h3>د. عرض وتحليل محتوى الملفات</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">cat</span><p>قراءة محتوى الملف وطباعته على الشاشة، عادةً لعرض المحتوى دفعة واحدة.</p><pre>cat file.txt</pre></div>
+<div class="cmd"><span class="cmdline">echo</span><p>إخراج نص إلى الطرفية أو تمريره إلى ملف باستخدام إعادة التوجيه.</p><pre>echo "Hello Linux"</pre></div>
+<div class="cmd"><span class="cmdline">file</span><p>فحص البنية الداخلية للملف لتحديد نوعه الفعلي.</p><pre>file image.png</pre></div>
+</div>
+<h3>هـ. محررات النصوص الطرفية</h3>
+<table><tr><th>المحرر</th><th>الفكرة</th><th>مثال</th><th>الحفظ والخروج</th></tr>
+<tr><td><b>nano</b></td><td>محرر مباشر وسهل، مناسب للمبتدئين والتعديلات السريعة.</td><td><span class="cmdline">nano config.conf</span></td><td>حسب الشيت: <span class="cmdline">Ctrl+O</span> للحفظ ثم <span class="cmdline">Ctrl+X</span> للخروج.</td></tr>
+<tr><td><b>vim</b></td><td>محرر متقدم يعتمد على الأوضاع (Modes)، قوي ومرن.</td><td><span class="cmdline">vim script.sh</span></td><td>الخروج مع الحفظ: <span class="cmdline">:wq</span>.</td></tr></table>
+
+<h3>و. معلومات وحالة النظام</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">uptime</span><p>يعرض مدة تشغيل النظام دون انقطاع ومتوسط حمل النظام (Load Average).</p></div>
+<div class="cmd"><span class="cmdline">date</span><p>عرض أو ضبط التاريخ والتوقيت الفعلي للنظام.</p></div>
+<div class="cmd"><span class="cmdline">arch</span><p>تحديد المعمارية البرمجية للنظام، مثل x86_64.</p></div>
+</div>
+<h3>ز. التحكم في جلسة الطرفية</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">reset</span><p>إعادة ضبط حالة الطرفية وإزالة التشوهات البصرية الناتجة عن عرض غير سليم.</p></div>
+<div class="cmd"><span class="cmdline">exit</span><p>إغلاق جلسة الطرفية الحالية أو الخروج من حساب المستخدم النشط.</p></div>
+</div>
+<h3>ح. البحث والتوثيق</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">man</span><p>عرض الدليل الشامل للأمر وصفحاته المرجعية.</p><pre>man ls</pre></div>
+<div class="cmd"><span class="cmdline">which</span><p>تحديد المسار الدقيق للبرنامج الذي سيتم تنفيذه عند كتابة الأمر.</p><pre>which python</pre></div>
+<div class="cmd"><span class="cmdline">whereis</span><p>البحث عن الملفات الثنائية والمصدرية وصفحات الدليل الخاصة بأمر معين.</p><pre>whereis nmap</pre></div>
+</div>
+<h3>ط. إدارة المستخدمين</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">adduser</span><p>إنشاء حساب مستخدم جديد مع إعدادات ومجلد منزلي.</p><pre>adduser ahmad</pre></div>
+<div class="cmd"><span class="cmdline">userdel</span><p>إزالة حساب المستخدم من النظام.</p><pre>userdel ahmad</pre></div>
+<div class="cmd"><span class="cmdline">passwd</span><p>تغيير أو تعيين كلمة المرور للمستخدم.</p><pre>passwd ahmad</pre></div>
+<div class="cmd"><span class="cmdline">users</span><p>طباعة قائمة بأسماء المستخدمين المسجلين دخولهم حاليًا.</p></div>
+</div>
+<h3>ي. إدارة الصلاحيات المتقدمة</h3>
+<div class="grid">
+<div class="cmd"><span class="cmdline">su</span><p>الانتقال إلى جلسة مستخدم آخر أو المستخدم الجذر (Root)، بصلاحيات ذلك المستخدم.</p><pre>su root</pre></div>
+<div class="cmd"><span class="cmdline">sudo</span><p>تنفيذ أمر بصلاحيات مرتفعة عند السماح بذلك، دون التحول الدائم إلى حساب الجذر.</p><pre>sudo apt update</pre></div>
+</div>
+<div class="tip"><b>الفرق المهم:</b> <span class="cmdline">su</span> يبدّل هوية الجلسة إلى مستخدم آخر، أما <span class="cmdline">sudo</span> فيمنح تنفيذ أمر محدد بصلاحيات مرتفعة وفق إعدادات النظام.</div>
+</section>
+
+<section class="card" id="compare">
+<h2>5) مقارنات وتثبيت الفروقات</h2>
+<table>
+<tr><th>الأمران</th><th>الفرق المختصر</th></tr>
+<tr><td><span class="cmdline">ping</span> مقابل <span class="cmdline">tracert / traceroute</span></td><td>الأول يفحص الوصول وزمن الاستجابة؛ الثاني يتتبع مسار الحزم والقفزات.</td></tr>
+<tr><td><span class="cmdline">tracert</span> مقابل <span class="cmdline">pathping</span></td><td>الأول أسرع ويعرض القفزات؛ الثاني أعمق ويحلل فقدان الحزم عند القفزات.</td></tr>
+<tr><td><span class="cmdline">ipconfig</span> مقابل <span class="cmdline">getmac</span></td><td>الأول يعرض إعدادات IP للمحول؛ الثاني يعرض عنوان MAC.</td></tr>
+<tr><td><span class="cmdline">nslookup</span> مقابل <span class="cmdline">arp</span></td><td>الأول يستعلم من DNS لربط اسم النطاق بعنوان IP؛ الثاني يربط IP بعنوان MAC ضمن الشبكة المحلية.</td></tr>
+<tr><td><span class="cmdline">netstat</span> مقابل <span class="cmdline">arp -a</span></td><td>الأول يعرض الاتصالات والمنافذ؛ الثاني يعرض جدول عناوين الجيران IP/MAC.</td></tr>
+<tr><td><span class="cmdline">ls -a</span> مقابل <span class="cmdline">ls -l</span></td><td>الأول يظهر الملفات المخفية؛ الثاني يعرض تفاصيل الملفات؛ و<span class="cmdline">ls -la</span> يجمعهما.</td></tr>
+<tr><td><span class="cmdline">cp</span> مقابل <span class="cmdline">mv</span></td><td>الأول ينسخ ويُبقي الأصل؛ الثاني ينقل أو يعيد التسمية.</td></tr>
+<tr><td><span class="cmdline">rm</span> مقابل <span class="cmdline">rm -r</span> مقابل <span class="cmdline">rm -rf</span></td><td>حذف ملف؛ حذف مجلد ومحتوياته؛ حذف إجباري ومتكرر عالي الخطورة.</td></tr>
+<tr><td><span class="cmdline">nano</span> مقابل <span class="cmdline">vim</span></td><td>الأول أسهل ومباشر؛ الثاني متقدم ويعتمد على الأوضاع.</td></tr>
+<tr><td><span class="cmdline">su</span> مقابل <span class="cmdline">sudo</span></td><td>تبديل المستخدم/الجلسة؛ تنفيذ أمر بصلاحيات مرتفعة.</td></tr>
+<tr><td><span class="cmdline">pwd</span> مقابل <span class="cmdline">hostname</span></td><td>الأول يعرض موقعك داخل نظام الملفات؛ الثاني يعرض اسم الجهاز.</td></tr>
+<tr><td><span class="cmdline">who</span> مقابل <span class="cmdline">whoami</span></td><td>الأول يعرض الجلسات والمستخدمين النشطين؛ الثاني يعرض المستخدم الحالي.</td></tr>
+</table>
+<h3>مصطلحات الشيتات</h3>
+<table>
+<tr><th>المصطلح</th><th>المعنى</th></tr>
+<tr><td>CMD</td><td>موجه أوامر Windows.</td></tr><tr><td>CLI</td><td>واجهة سطر الأوامر.</td></tr>
+<tr><td>Parameter / Target</td><td>المعامل أو الهدف الذي يطبق عليه الأمر.</td></tr><tr><td>Switch / Option</td><td>خيار يغيّر سلوك الأمر.</td></tr>
+<tr><td>IP Address</td><td>عنوان منطقي لجهاز أو واجهة على الشبكة.</td></tr><tr><td>MAC Address</td><td>عنوان واجهة الشبكة على مستوى الربط.</td></tr>
+<tr><td>DNS</td><td>نظام أسماء النطاقات الذي يترجم أسماء النطاقات إلى عناوين IP.</td></tr><tr><td>DNS Cache</td><td>ذاكرة مؤقتة لنتائج استعلامات DNS.</td></tr>
+<tr><td>Default Gateway</td><td>البوابة الافتراضية التي يرسل إليها الجهاز البيانات المتجهة خارج شبكته المحلية.</td></tr><tr><td>Subnet Mask</td><td>قناع يحدد جزء الشبكة وجزء المضيف في عنوان IPv4.</td></tr>
+<tr><td>Packet Loss</td><td>فقدان بعض حزم البيانات أثناء انتقالها.</td></tr><tr><td>Hop</td><td>قفزة أو مرحلة عبور عبر جهاز وسيط في المسار.</td></tr>
+<tr><td>ICMP</td><td>بروتوكول رسائل التحكم المستخدم ضمن فحص الاتصال مثل ping.</td></tr><tr><td>ARP</td><td>بروتوكول يربط عنوان IP بعنوان MAC في الشبكة المحلية.</td></tr>
+<tr><td>Port</td><td>منفذ منطقي تستخدمه الاتصالات والخدمات على الجهاز.</td></tr><tr><td>PID</td><td>معرّف العملية (Process ID).</td></tr>
+<tr><td>ACL</td><td>قائمة التحكم بالوصول التي تحدد من يملك صلاحية الوصول.</td></tr><tr><td>Active Directory</td><td>خدمة دليل لإدارة المستخدمين والأجهزة والمجموعات ضمن المجال.</td></tr>
+<tr><td>Batch Scripting</td><td>كتابة أوامر متسلسلة في ملف لتنفيذ مهام آليًا.</td></tr><tr><td>Root</td><td>حساب المستخدم ذي الصلاحيات الإدارية العليا في Linux.</td></tr>
+<tr><td>Terminal</td><td>واجهة تتيح التفاعل مع النظام عبر الأوامر.</td></tr><tr><td>Directory</td><td>مجلد لتنظيم الملفات والمجلدات الأخرى.</td></tr>
+<tr><td>Absolute Path</td><td>مسار كامل يبدأ من جذر نظام الملفات.</td></tr><tr><td>Hidden File</td><td>ملف مخفي؛ في Linux غالبًا يبدأ اسمه بنقطة.</td></tr>
+</table>
+</section>
+
+<section class="card" id="essay">
+<h2>6) أسئلة مقالية وعملية مقترحة</h2>
+<p class="small">هذه أسئلة تدريبية مقترحة مبنية على موضوعات الشيتات، وليست أسئلة مؤكدة من الامتحان.</p>
+<details><summary>1. اشرحي مكونات صيغة الأمر مع مثال.</summary><p>الإجابة المتوقعة: اسم الأمر، الهدف أو المعامل، والخيار. مثال <span class="cmdline">ping 192.168.1.1 -t</span>: الأمر ping، الهدف عنوان IP، والخيار -t يجعل الفحص مستمرًا.</p></details>
+<details><summary>2. قارني بين PING وTRACERT وPATHPING.</summary><p>PING لاختبار الوصول وزمن الاستجابة؛ TRACERT لتحديد القفزات التي تمر بها الحزم؛ PATHPING لتتبع المسار وتحليل فقدان الحزم عند القفزات.</p></details>
+<details><summary>3. ما وظيفة NSLOOKUP؟ اكتبي أمرًا لمعرفة عنوان IP للنطاق google.com.</summary><p>يستعلم من DNS عن عنوان IP المرتبط باسم النطاق. الأمر: <span class="cmdline">nslookup google.com</span>.</p></details>
+<details><summary>4. كيف تستعلمي من خادم Google DNS عن google.com؟</summary><p><span class="cmdline">nslookup google.com 8.8.8.8</span>. يحدد الجزء الأخير خادم DNS الذي يرسل إليه الاستعلام.</p></details>
+<details><summary>5. اشرحي الفرق بين IP Address وMAC Address، واذكري أمر عرض كل منهما.</summary><p>IP عنوان منطقي لواجهة الشبكة ويظهر ضمن إعدادات المحول؛ في Windows استخدمي <span class="cmdline">ipconfig</span>. أما MAC فعنوان واجهة الشبكة ويظهر باستخدام <span class="cmdline">getmac</span>.</p></details>
+<details><summary>6. ما وظيفة ARP؟ وكيف تعرضين جدول ARP في Windows وLinux؟</summary><p>يربط ARP عناوين IP بعناوين MAC في الشبكة المحلية. في Windows: <span class="cmdline">arp -a</span>. وفي Linux: <span class="cmdline">arp -a</span> وفق صيغة الشيت.</p></details>
+<details><summary>7. اشرحي الفرق بين NETSTAT وGETMAC.</summary><p>NETSTAT يعرض الاتصالات النشطة ومعلومات المنافذ؛ GETMAC يعرض عناوين MAC لمحولات الشبكة.</p></details>
+<details><summary>8. ما الفرق بين ls وls -a وls -l وls -la؟</summary><p>ls يعرض المحتويات؛ -a يظهر المخفي؛ -l يعرض تفاصيل؛ -la يجمع إظهار المخفي مع التفاصيل.</p></details>
+<details><summary>9. قارني بين cp وmv وrm.</summary><p>cp للنسخ مع بقاء الأصل؛ mv للنقل أو إعادة التسمية؛ rm للحذف.</p></details>
+<details><summary>10. اشرحي الفرق بين su وsudo.</summary><p>su ينقل الجلسة إلى مستخدم آخر؛ sudo يسمح بتنفيذ أمر بصلاحيات مرتفعة وفق الصلاحيات الممنوحة.</p></details>
+<details><summary>11. ما الفرق بين nano وvim؟</summary><p>nano محرر بسيط مباشر؛ vim محرر متقدم يعتمد على الأوضاع.</p></details>
+<details><summary>12. اذكري وظيفة كل من uptime وdate وarch.</summary><p>uptime مدة تشغيل النظام ومتوسط الحمل؛ date التاريخ والوقت؛ arch معمارية النظام.</p></details>
+<details><summary>13. كيف تعرضين معلومات الشبكة في Windows وتفرغين DNS Cache؟</summary><p><span class="cmdline">ipconfig</span> لعرض الإعدادات، و<span class="cmdline">ipconfig /flushdns</span> لتفريغ DNS Cache.</p></details>
+<details><summary>14. اشرحي مستويات الحذف في Linux.</summary><p>rm لحذف ملف؛ rm -r لحذف مجلد ومحتوياته؛ rm -rf للحذف الإجباري المتكرر وهو الأعلى خطورة.</p></details>
+<details><summary>15. ما المقصود بـ ACL؟ واذكري أوامر Windows المرتبطة بها.</summary><p>قائمة التحكم بالوصول لتحديد أذونات الملفات والمجلدات. من أوامر الشيت: icacls وcacls وxcacls، ويستخدم takeown لتغيير المالك.</p></details>
+<details><summary>16. ما وظيفة Active Directory؟ اذكري أمثلة على أوامره.</summary><p>إدارة المستخدمين والأجهزة والمجموعات ضمن المجال. أمثلة: dsadd للإضافة، dsget لعرض الخصائص، dsquery للبحث، dsmod للتعديل، dsrm للإزالة.</p></details>
+<h3>سيناريوهات عملية شبيهة بالامتحان</h3>
+<table><tr><th>المطلوب</th><th>الإجابة</th></tr>
+<tr><td>اختبري الاتصال بعنوان 8.8.8.8</td><td><span class="cmdline">ping 8.8.8.8</span></td></tr>
+<tr><td>اعرفي المسار إلى google.com في Windows</td><td><span class="cmdline">tracert google.com</span></td></tr>
+<tr><td>حللي فقدان الحزم على المسار إلى google.com</td><td><span class="cmdline">pathping google.com</span></td></tr>
+<tr><td>اعرضي عنوان IP والبوابة الافتراضية</td><td><span class="cmdline">ipconfig</span></td></tr>
+<tr><td>اعرفي عنوان IP المرتبط بـ google.com</td><td><span class="cmdline">nslookup google.com</span></td></tr>
+<tr><td>اعرضي الاتصالات النشطة</td><td><span class="cmdline">netstat</span></td></tr>
+<tr><td>اعرضي جدول عناوين IP وMAC المعروفة محليًا</td><td><span class="cmdline">arp -a</span></td></tr>
+<tr><td>اعرضي المسار الحالي في Linux</td><td><span class="cmdline">pwd</span></td></tr>
+<tr><td>اعرضي الملفات المخفية والتفاصيل في Linux</td><td><span class="cmdline">ls -la</span></td></tr>
+<tr><td>أنشئي مجلدًا باسم lab</td><td><span class="cmdline">mkdir lab</span></td></tr>
+<tr><td>انسخي مجلدًا مع محتوياته</td><td><span class="cmdline">cp -r dir1 dir2</span></td></tr>
+</table>
+</section>
+
+<section class="card" id="quiz">
+<h2>7) كويز تفاعلي — اختبري فهمك</h2>
+<p>اختاري إجابة واحدة لكل سؤال، ثم اضغطي «تصحيح». سيظهر تفسير مختصر لكل إجابة.</p>
+<div id="questions"></div>
+<button onclick="grade()">تصحيح الإجابات</button> <button class="secondary" onclick="resetQuiz()">إعادة المحاولة</button>
+<p id="score" aria-live="polite"></p>
+</section>
+</main>
+<footer>إعداد للمراجعة اعتمادًا على ملفات الأوامر الأربعة المرفقة — بالتوفيق في الامتحان.</footer>
+<script>
+const qs=[
+["أي أمر في Windows يفحص إمكانية الوصول إلى عنوان IP ويقيس زمن الاستجابة؟",["tracert","ping","getmac","netstat"],1,"ping يفحص الاتصال ويعرض زمن الاستجابة وفقدان الحزم."],
+["أي أمر يتتبع القفزات التي تمر بها الحزم إلى الوجهة في Windows؟",["pathping","ipconfig","tracert","nslookup"],2,"tracert يعرض مسار الحزم والقفزات."],
+["أي أمر يحلل فقدان الحزم عند القفزات؟",["pathping","getmac","dir","whoami"],0,"pathping يجمع تتبع المسار وتحليل Packet Loss."],
+["ما الأمر الذي يعرض عنوان IP المرتبط باسم نطاق؟",["arp","nslookup","netstat","hostname"],1,"nslookup يستعلم من DNS عن عنوان النطاق."],
+["ما الأمر الذي يعرض إعدادات محول الشبكة في Windows؟",["getmac","ipconfig","tasklist","tree"],1,"ipconfig يعرض IP وSubnet Mask وDefault Gateway."],
+["ما وظيفة getmac؟",["عرض الاتصالات النشطة","عرض عنوان MAC","تتبع المسار","تفريغ DNS"],1,"getmac يعرض عنوان MAC لمحول الشبكة."],
+["أي أمر يعرض الاتصالات النشطة ومعلومات المنافذ؟",["netstat","arp","ping","format"],0,"netstat يعرض إحصاءات الاتصالات والمنافذ."],
+["أي أمر يعرض جدول ARP في Windows؟",["ipconfig /flushdns","arp -a","nslookup","tracert"],1,"arp -a يعرض جدول الربط بين IP وMAC."],
+["ما وظيفة pwd في Linux؟",["عرض المستخدم الحالي","عرض المسار الحالي","عرض الملفات المخفية","عرض التاريخ"],1,"pwd يطبع مسار العمل الحالي."],
+["أي صيغة تعرض الملفات المخفية والتفاصيل معًا؟",["ls -a","ls -l","ls -la","ls --help"],2,"ls -la يجمع -l و-a."],
+["أي أمر ينشئ ملفًا فارغًا في Linux؟",["touch","mkdir","mv","cat"],0,"touch ينشئ ملفًا فارغًا أو يحدّث الطابع الزمني."],
+["أي أمر ينسخ مجلدًا كاملًا بمحتوياته؟",["mv","cp -r","rm -r","pwd"],1,"الخيار -r يجعل النسخ متكررًا داخل المجلدات."],
+["ما الفرق الأساسي بين cp وmv؟",["كلاهما حذف","cp ينسخ وmv ينقل أو يعيد التسمية","cp يعرض وmv يبحث","لا فرق"],1,"cp يبقي الأصل، أما mv فينقل أو يغير الاسم."],
+["أي أمر يعرض المستخدم الحالي؟",["who","whoami","users","hostname"],1,"whoami يعرض اسم المستخدم الحالي الفعّال."],
+["أي أمر يعرض المستخدمين والجلسات النشطة؟",["who","whoami","pwd","arch"],0,"who يعرض الجلسات والمستخدمين النشطين."],
+["ما وظيفة uptime؟",["عرض المعمارية","مدة تشغيل النظام ومتوسط الحمل","تغيير كلمة المرور","عرض الملفات"],1,"uptime يعرض مدة التشغيل وLoad Average."],
+["أي أمر يعرض دليل الاستخدام التفصيلي في Linux؟",["which","man","whereis","history"],1,"man يعرض صفحات الدليل للأوامر."],
+["أي أمر يحدد مسار البرنامج التنفيذي؟",["which","man","file","echo"],0,"which يحدد مسار البرنامج الذي سينفذ."],
+["أي أمر ينفذ أمرًا بصلاحيات مرتفعة دون تبديل الجلسة بالكامل؟",["su","sudo","users","exit"],1,"sudo ينفذ أمرًا بصلاحيات مرتفعة حسب الإعدادات."],
+["أي أمر ينقل جلسة المستخدم إلى root؟",["sudo","su root","passwd","adduser"],1,"su root يبدل الجلسة إلى المستخدم الجذر."],
+["أي أمر في CMD ينهي عملية باسمها؟",["tasklist","taskkill","systeminfo","mem"],1,"taskkill ينهي عملية عبر اسمها أو PID."],
+["أي أمر في CMD يعرض قائمة العمليات الجارية؟",["tasklist","taskkill","ver","chkdsk"],0,"tasklist يعرض العمليات والتطبيقات قيد التشغيل."],
+["أي أمر يفرغ ذاكرة DNS المؤقتة في Windows؟",["ipconfig /flushdns","nslookup","getmac","netstat"],0,"هذا الخيار يفرغ DNS Cache."],
+["ما وظيفة icacls؟",["إدارة أذونات الوصول","عرض إصدار النظام","نسخ الملفات","عرض MAC"],0,"icacls يعرض أو يعدل أذونات ACL."],
+["أي أمر يستخدم للبحث عن كائنات في Active Directory؟",["dsadd","dsquery","dsrm","dsmod"],1,"dsquery يبحث عن كائنات الدليل النشط."]
+];
+const root=document.getElementById('questions');
+qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>${i+1}. ${q[0]}</b><div class="options">${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}</div><div class="feedback" id="f${i}"></div>`;root.appendChild(d)});
+function grade(){let score=0;qs.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`);let f=document.getElementById('f'+i);if(v&&Number(v.value)===q[2]){score++;f.className='feedback correct';f.textContent='صحيح. '+q[3]}else{f.className='feedback wrong';f.textContent='الإجابة الصحيحة: '+q[1][q[2]]+'. '+q[3]}});document.getElementById('score').textContent=`نتيجتك: ${score} من ${qs.length}`;}
+function resetQuiz(){document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>x.textContent='');document.getElementById('score').textContent='';}
+</script>
+</body>
+</html>
